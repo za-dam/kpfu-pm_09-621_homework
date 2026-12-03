@@ -63,7 +63,7 @@ public static class Program
         string projectDir = Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName
                     ?? AppContext.BaseDirectory;
 
-        string baseDirectory = name is not null
+        string baseDirectory = !string.IsNullOrWhiteSpace(name)
             ? Path.Combine(projectDir, name) 
             : Path.Combine(projectDir, "Data");
 
