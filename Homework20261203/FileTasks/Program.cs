@@ -58,14 +58,31 @@ public static class Program
         приоритета неактивных участников и сохранением итогов в файл.
         """);
 
-        Console.WriteLine("Введите название папки для сохранения данных");
-        string name = Console.ReadLine()!;
         string projectDir = Directory.GetParent(AppContext.BaseDirectory)?.Parent?.Parent?.Parent?.FullName
                     ?? AppContext.BaseDirectory;
 
-        string baseDirectory = !string.IsNullOrWhiteSpace(name)
-            ? Path.Combine(projectDir, name) 
-            : Path.Combine(projectDir, "Data");
+        string configFilePath = Path.Combine(projectDir, "last_folder.txt");
+        string defaultFolderName = "Data";
+
+        if (File.Exists(configFilePath))
+        {
+            string savedName = File.ReadAllText(configFilePath).Trim();
+            if (!string.IsNullOrWhiteSpace(savedName))
+            {
+                defaultFolderName = savedName;
+            }
+        }
+
+        Console.WriteLine($"Введите название папки для сохранения данных (Enter — использовать '{defaultFolderName}'):");
+        string input = Console.ReadLine()!;
+
+        string folderName = !string.IsNullOrWhiteSpace(input) ? input.Trim() : defaultFolderName;
+
+        File.WriteAllText(configFilePath, folderName);
+        string baseDirectory = Path.Combine(projectDir, folderName);
+        Directory.CreateDirectory(baseDirectory);
+
+        Console.WriteLine($"Рабочая папка: {baseDirectory}");
 
         try
         {
