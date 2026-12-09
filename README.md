@@ -44,7 +44,7 @@
 
 ```bash
 # Клонировать репозиторий
-git clone https://github.com
+git clone https://github.com/za-dam/kpfu-pm_09-621_homework
 cd kpfu-pm_09-621_homework
 
 # Собрать и протестировать конкретное решение (например, ДЗ №11)

@@ -39,7 +39,7 @@ jobs:
           proj_name=$(basename "$proj" .csproj)
           parent_dir=$(basename "$(dirname "$(dirname "$proj")")")
           echo "Публикация: $parent_dir/$proj_name"
-          dotnet publish "$proj" --configuration Release --output "./artifacts/${parent_dir}_${proj_name}" --no-restore
+          dotnet publish "$proj" --configuration Release --output "./artifacts/${parent_dir}_${proj_name}"
         done
 
     - name: Загрузка артефактов сборки на GitHub
