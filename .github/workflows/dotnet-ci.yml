@@ -1,0 +1,32 @@
+name: .NET 10 Build and Test All Solutions
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Скачивание кода из репозитория
+      uses: actions/checkout@v4
+
+    - name: Установка .NET 10 SDK
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.0.x'
+
+    - name: Поиск, сборка и тестирование всех .slnx решений
+      run: |
+        set -e
+        find . -name "*.slnx" | sort | while read -r sln; do
+          echo "=================================================="
+          echo "Проверка решения: $sln"
+          echo "=================================================="
+          dotnet restore "$sln"
+          dotnet build "$sln" --no-restore --configuration Release
+          dotnet test "$sln" --no-build --configuration Release --verbosity normal
+        done
