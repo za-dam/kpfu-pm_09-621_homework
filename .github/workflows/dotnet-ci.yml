@@ -30,3 +30,21 @@ jobs:
           dotnet build "$sln" --no-restore --configuration Release
           dotnet test "$sln" --no-build --configuration Release --verbosity normal
         done
+
+    - name: Публикация скомпилированных проектов (CD)
+      run: |
+        set -e
+        mkdir -p ./artifacts
+        find . -name "*.csproj" ! -name "*.Tests.csproj" | sort | while read -r proj; do
+          proj_name=$(basename "$proj" .csproj)
+          parent_dir=$(basename "$(dirname "$(dirname "$proj")")")
+          echo "Публикация: $parent_dir/$proj_name"
+          dotnet publish "$proj" --configuration Release --output "./artifacts/${parent_dir}_${proj_name}" --no-restore
+        done
+
+    - name: Загрузка артефактов сборки на GitHub
+      uses: actions/upload-artifact@v4
+      with:
+        name: compiled-homeworks
+        path: ./artifacts/
+        retention-days: 14
