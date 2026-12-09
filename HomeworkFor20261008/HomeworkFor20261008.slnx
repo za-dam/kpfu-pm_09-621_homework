@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="FileTasks/FileTasks.csproj" />
   <Project Path="MyLibrary/MyLibrary.csproj" />
   <Project Path="Tumakov/Tumakov.csproj" />
 </Solution>
