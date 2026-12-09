@@ -1,12 +1,11 @@
 # Домашние работы по программированию (КФУ, группа 09-621)
 
-<p>
-  <a href="https://github.com">
-    <img src="https://github.com" alt=".NET 10 Build and Test All Solutions">
-  </a>
-  <img src="https://shields.io" alt=".NET 10.0">
-  <img src="https://shields.io" alt="C#">
+[![.NET 10 Build and Test All Solutions](https://github.com/za-dam/kpfu-pm_09-621_homework/actions/workflows/dotnet-ci.yml/badge.svg)](https://github.com/za-dam/kpfu-pm_09-621_homework/actions/workflows/dotnet-ci.yml)
+<p align="left">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C#" width="40" height="40"/>
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dotnetcore/dotnetcore-original.svg" alt=".NET 10" width="40" height="40"/>
 </p>
+
 
 
 Репозиторий с решениями лабораторных работ по учебному пособию **И. Л. Александровой и Д. Н. Тумакова «Программирование на языке C#»** и дополнительных практических заданий курса (КФУ ИВМиИТ, ПМ 09-621).
