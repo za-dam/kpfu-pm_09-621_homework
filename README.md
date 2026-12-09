@@ -1,8 +1,13 @@
 # Домашние работы по программированию (КФУ, группа 09-621)
 
-[![.NET 10 Build and Test All Solutions](https://github.com)](https://github.com)
-![.NET](https://shields.io)
-![C#](https://shields.io)
+<p>
+  <a href="https://github.com">
+    <img src="https://github.com" alt=".NET 10 Build and Test All Solutions">
+  </a>
+  <img src="https://shields.io" alt=".NET 10.0">
+  <img src="https://shields.io" alt="C#">
+</p>
+
 
 Репозиторий с решениями лабораторных работ по учебному пособию **И. Л. Александровой и Д. Н. Тумакова «Программирование на языке C#»** и дополнительных практических заданий курса (КФУ ИВМиИТ, ПМ 09-621).
 
